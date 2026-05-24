@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    { "source": "/about.html", "destination": "/about", "permanent": true },
+    { "source": "/services.html", "destination": "/services", "permanent": true },
+    { "source": "/experts.html", "destination": "/experts", "permanent": true },
+    { "source": "/cases.html", "destination": "/cases", "permanent": true },
+    { "source": "/contact.html", "destination": "/contact", "permanent": true }
+  ]
+}
