@@ -84,11 +84,17 @@ export default function HomePage() {
       />
       <main id="main">
         <Hero
-          eyebrow="2012年成立｜一对一个性化指导｜高考志愿填报与学业规划"
+          eyebrow="高考志愿填报 · 学业规划 · 一对一指导"
           title="小黄仁学业规划研究中心"
           lead="由985、211大学硕博士组成专家团队，基于高考志愿大数据分析和自研学业规划辅助系统，帮助考生认识兴趣、找准专业、充分使用高考分数。"
           primaryAction={{ label: "预约咨询", href: "/contact" }}
           secondaryAction={{ label: "查看服务流程", href: "/services" }}
+          stats={[
+            { value: "12+", label: "年行业经验" },
+            { value: "985/211", label: "硕博士团队" },
+            { value: "5", label: "城校区" },
+            { value: "1对1", label: "个性化服务" },
+          ]}
         />
 
         <section className="section grid two">
@@ -103,10 +109,10 @@ export default function HomePage() {
           </div>
           <Card title="服务目标" highlight>
             <ul className="check-list">
-              <li>高分上名校</li>
-              <li>中分选好专业</li>
-              <li>低分不漏档</li>
-              <li>艺体生、踩线生获得更合适的升学路径</li>
+              <li><strong style={{fontSize: 18}}>高分上名校</strong></li>
+              <li><strong style={{fontSize: 18}}>中分选好专业</strong></li>
+              <li><strong style={{fontSize: 18}}>低分不漏档</strong></li>
+              <li><strong style={{fontSize: 18}}>艺体生、踩线生获得更合适的升学路径</strong></li>
             </ul>
           </Card>
         </section>
@@ -114,16 +120,16 @@ export default function HomePage() {
         <section className="section">
           <h2>中心优势</h2>
           <CardGrid columns={4}>
-            <Card title="硕博士专家团队">
+            <Card title="硕博士专家团队" icon={<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="22" height="22"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1.1 2.7 2 6 2s6-.9 6-2v-5"/></svg>}>
               <p>专家团队来自985、211大学，包含硕士、博士、原高校招办负责人和长期一线咨询专家。</p>
             </Card>
-            <Card title="自研辅助系统">
+            <Card title="自研辅助系统" icon={<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="22" height="22"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>}>
               <p>独家自研学业规划辅助系统，获得国家版权局软件著作权两项。</p>
             </Card>
-            <Card title="一对一个性化服务">
+            <Card title="一对一个性化服务" icon={<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="22" height="22"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>}>
               <p>围绕考生分数、兴趣、性格、职业倾向、优势学科和家庭目标制定方案。</p>
             </Card>
-            <Card title="覆盖三个阶段">
+            <Card title="覆盖三个阶段" icon={<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="22" height="22"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>}>
               <p>服务涵盖高中生涯规划、高考学业规划、大学学业咨询。</p>
             </Card>
           </CardGrid>
@@ -152,6 +158,9 @@ export default function HomePage() {
           <CardGrid columns={3}>
             {experts.slice(0, 3).map((e) => (
               <Card key={e.name} title={e.name}>
+                <div className="expert-avatar" aria-hidden="true">
+                  {e.name.charAt(e.name.length > 1 ? 1 : 0)}
+                </div>
                 <p>{e.description.split("。")[0]}。</p>
               </Card>
             ))}

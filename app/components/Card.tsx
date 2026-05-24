@@ -4,12 +4,14 @@ interface CardProps {
   title: string;
   children: ReactNode;
   highlight?: boolean;
+  icon?: ReactNode;
 }
 
-export function Card({ title, children, highlight }: CardProps) {
+export function Card({ title, children, highlight, icon }: CardProps) {
   return (
     <section className={`card${highlight ? " highlight" : ""}`}>
-      <h2>{title}</h2>
+      {icon && <div className="card-icon">{icon}</div>}
+      <h3>{title}</h3>
       {children}
     </section>
   );

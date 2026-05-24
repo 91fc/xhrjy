@@ -22,6 +22,9 @@ export default function ExpertsPage() {
         <CardGrid columns={2} className="contact-cards">
           {experts.map((expert) => (
             <Card key={expert.name} title={expert.name}>
+              <div className="expert-avatar" aria-hidden="true">
+                {expert.name.charAt(expert.name.length > 1 ? 1 : 0)}
+              </div>
               <p>{expert.description}</p>
             </Card>
           ))}
